@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>His &amp; Hers Model Prep — Grade 12 Natural Science (2019 E.C. ToS)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = { darkMode: 'class' };
+    }
+  </script>
+  <style>
+    /* =========================================================================
+       1. Telegram-Style Light / Dark Design Tokens
+       ========================================================================= */
+    :root {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at top right, #dbeafe 0%, #f1f5f9 50%, #f8fafc 100%);
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06), 0 2px 5px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 14px 32px rgba(37, 99, 235, 0.14), 0 4px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    html.dark {
+      --bg: #0e1621;
+      --bg-grad: radial-gradient(circle at top right, #1b2a3d 0%, #0e1621 55%, #090f17 100%);
+      --surface: #17212b;
+      --surface-glass: rgba(23, 33, 43, 0.94);
+      --surface-alt: #232f3d;
+      --text: #f1f5f9;
+      --muted: #9fb0c3;
+      --border: #2f4052;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(59, 130, 246, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.34); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Subject Grid: strictly 2x3 on mobile (<=768px), 3x2 on desktop */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .subject-card { border-top: 4px solid var(--accent, var(--primary)); }
+    .subject-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent, var(--primary));
+    }
+
+    /* Interactive 3D Flip Hand-Picture Cards (Dashboard) */
+    .hand-fc-scene {
+      perspective: 1000px;
+      width: 100%;
+      min-height: 158px;
+      cursor: pointer;
+    }
+    .hand-fc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 158px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.34, 1.25, 0.64, 1);
+    }
+    .hand-fc-inner.flipped { transform: rotateY(180deg); }
+    .hand-fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hand-fc-back {
+      transform: rotateY(180deg);
+      background: var(--surface-alt);
+    }
+    .hand-photo-lg {
+      width: 84px;
+      height: 84px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 38px;
+      box-shadow: var(--shadow);
+    }
+    .hand-photo-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Study 3D Flashcards */
+    .fc-scene {
+      perspective: 1100px;
+      width: 100%;
+      max-width: 600px;
+      height: 248px;
+      margin: 0 auto 16px;
+    }
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.34, 1.25, 0.64, 1);
+      cursor: pointer;
+    }
+    .fc-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      text-align: center;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* Why / Short Note Breakdown Drawer */
+    .why-drawer {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--primary);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+      animation: fadeSlide 0.2s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toast Notification */
+    #toast-banner {
+      position: fixed;
+      right: 16px;
+      left: 16px;
+      bottom: 18px;
+      max-width: 440px;
+      margin-left: auto;
+      z-index: 80;
+      transform: translateY(150%);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.25s ease;
+    }
+    #toast-banner.show { transform: translateY(0); opacity: 1; }
+
+    .toast-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+    .toast-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .primary-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 480px) { .primary-actions-row { gap: 8px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center shadow-md shrink-0">
+          H&amp;H
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">His &amp; Hers Model Prep</div>
+          <div class="text-[11px]" style="color: var(--muted);">Grade 12 Natural Science • 2019 E.C. ToS</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="toggleHumor()" class="btn-ghost px-2.5 sm:px-3 py-2 text-xs" id="humor-btn" title="Toggle Humor Callouts">
+          <span id="humor-icon">😂</span>
+          <span id="humor-label" class="hidden sm:inline">Humor ON</span>
+        </button>
+        <button onclick="toggleTheme()" class="btn-ghost px-2.5 sm:px-3 py-2 text-xs" id="theme-btn" title="Toggle Light/Dark Mode">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+        <button onclick="downloadAllShortNotePdfs()" class="btn-ghost px-2.5 sm:px-3 py-2 text-xs" title="Download All 6 Short Note PDFs">
+          📥 All PDFs
+        </button>
+        <button onclick="exportProgressJSON()" class="btn-ghost px-2.5 sm:px-3 py-2 text-xs" title="Export Progress JSON">
+          Export JSON
+        </button>
+        <button onclick="openResetModal()" class="btn-ghost px-2.5 sm:px-3 py-2 text-xs" title="Reset All Progress">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboard-view" class="space-y-5">
+      <div class="surface-card p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <div class="lg:col-span-7 space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold" style="background: var(--primary-soft); color: var(--primary);">
+            <span>⏳</span>
+            <span id="countdown-label">Counting down to January 11, 2027...</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">His &amp; Hers Model Prep</h1>
+          <p class="text-xs sm:text-sm" style="color: var(--muted);">
+            Addis Ababa Education Bureau • 2019 E.C. / 2026–2027 G.C. Table of Specifications • Target: <strong>January 11, 2027</strong>
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-3 gap-2">
+          <div class="rounded-xl p-3 text-center border" style="background: var(--surface-alt); border-color: var(--border);">
+            <div class="text-lg sm:text-xl font-extrabold" style="color: var(--primary);" id="stat-readiness">0%</div>
+            <div class="text-[10px] sm:text-[11px] font-semibold" style="color: var(--muted);">Readiness</div>
+          </div>
+          <div class="rounded-xl p-3 text-center border" style="background: var(--surface-alt); border-color: var(--border);">
+            <div class="text-lg sm:text-xl font-extrabold" style="color: var(--primary);" id="stat-tests">0/18</div>
+            <div class="text-[10px] sm:text-[11px] font-semibold" style="color: var(--muted);">Tests Done</div>
+          </div>
+          <div class="rounded-xl p-3 text-center border" style="background: var(--surface-alt); border-color: var(--border);">
+            <div class="text-lg sm:text-xl font-extrabold" style="color: var(--primary);" id="stat-avg">—</div>
+            <div class="text-[10px] sm:text-[11px] font-semibold" style="color: var(--muted);">Overall Avg</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Flip Motivation Cards -->
+      <div id="humor-section" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="hand-fc-scene" onclick="this.querySelector('.hand-fc-inner').classList.toggle('flipped')" role="button" tabindex="0" aria-label="Tap to flip His Hand flashcard">
+          <div class="hand-fc-inner">
+            <div class="hand-fc-face justify-between" style="border-left: 4px solid var(--primary);">
+              <div class="space-y-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--primary);">His Hand • Punch Warning</div>
+                <div class="text-base font-extrabold">Tap to flip for His Hand!</div>
+                <p class="text-xs" style="color: var(--muted);">Interactive 3D card • Tap again to flip back</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0" style="background: var(--primary-soft); color: var(--primary);">🔄</div>
+            </div>
+            <div class="hand-fc-face hand-fc-back" style="border-left: 4px solid var(--primary);">
+              <div class="hand-photo-lg" data-hand-slot="my"></div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--primary);">His Hand • Punch Warning</div>
+                <p class="text-xs sm:text-sm font-semibold mt-1 leading-snug">
+                  “I don't even need to show my face—my hand is enough. If you don't finish this section, you're taking a punch from this hand!”
+                </p>
+                <p class="text-[10px] mt-1" data-hand-hint="my" style="color: var(--muted);"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hand-fc-scene" onclick="this.querySelector('.hand-fc-inner').classList.toggle('flipped')" role="button" tabindex="0" aria-label="Tap to flip Hers flashcard">
+          <div class="hand-fc-inner">
+            <div class="hand-fc-face justify-between" style="border-left: 4px solid var(--warning);">
+              <div class="space-y-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--warning);">Hers • Firewood Comeback</div>
+                <div class="text-base font-extrabold">Tap to flip for Hers!</div>
+                <p class="text-xs" style="color: var(--muted);">Interactive 3D card • Tap again to flip back</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0" style="background: var(--warning-soft); color: var(--warning);">🔄</div>
+            </div>
+            <div class="hand-fc-face hand-fc-back" style="border-left: 4px solid var(--warning);">
+              <div class="hand-photo-lg" data-hand-slot="her"></div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--warning);">Hers • Firewood Comeback</div>
+                <p class="text-xs sm:text-sm font-semibold mt-1 leading-snug">
+                  “Careful—she's ready to swing that little hand like a piece of firewood to knock you back into studying if you slack off!”
+                </p>
+                <p class="text-[10px] mt-1" data-hand-hint="her" style="color: var(--muted);"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Subject Grid -->
+      <div id="subjects-grid" class="subjects-grid"></div>
+
+      <!-- Weak Subtopic Heatmap + One-Tap Check-In Code -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="surface-card p-5 lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-extrabold">Weak Subtopic Heatmap</h2>
+              <p class="text-xs" style="color: var(--muted);">Automatically tracks missed subtopics across Prep Tests &amp; Final Mocks.</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-bold">
+              <span style="color: var(--danger);">● Weak (2+)</span>
+              <span style="color: var(--warning);">● Review (1)</span>
+              <span style="color: var(--success);">● Strong</span>
+            </div>
+          </div>
+          <div id="weak-heatmap" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="surface-card p-5 lg:col-span-5 flex flex-col justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold">One-Tap Check-In Code</h2>
+            <p class="text-xs mt-0.5" style="color: var(--muted);">
+              Summary of Tests Done, Overall Avg, per-subject %, and Weak Topics.
+            </p>
+            <textarea id="checkin-output" rows="4" readonly class="w-full mt-3 rounded-xl p-2.5 text-xs font-mono border" style="background: var(--surface-alt); border-color: var(--border); color: var(--text);" placeholder="Tap Generate Check-In Code..."></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="generateCheckInCode()" class="btn-primary px-4 py-2 text-xs flex-1">Generate Check-In Code</button>
+            <button onclick="copyCheckInCode()" class="btn-ghost px-4 py-2 text-xs">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECT VIEW -->
+    <section id="subject-view" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button onclick="goHome()" class="btn-ghost px-3.5 py-2 text-xs">← Back to Dashboard</button>
+        <div class="text-right">
+          <h2 id="subject-title" class="text-xl font-extrabold">Subject</h2>
+          <p id="subject-meta" class="text-xs" style="color: var(--muted);"></p>
+        </div>
+      </div>
+
+      <div class="primary-actions-row">
+        <a id="primary-pdf-btn" href="pdfs/mathematics.pdf" download="mathematics.pdf" onclick="handlePdfClick(event)" class="btn-ghost py-3 px-2 sm:px-4 text-xs sm:text-sm font-bold text-center">
+          📥 Short Note (PDF)
+        </a>
+        <button id="primary-questions-btn" onclick="openPrimarySection('questions')" class="btn-ghost py-3 px-2 sm:px-4 text-xs sm:text-sm font-bold">
+          ❓ Questions
+        </button>
+        <button id="primary-flashcards-btn" onclick="openPrimarySection('flashcards')" class="btn-ghost py-3 px-2 sm:px-4 text-xs sm:text-sm font-bold">
+          🃏 Flashcards
+        </button>
+      </div>
+
+      <div id="questions-subnav" class="hidden grid grid-cols-3 gap-2">
+        <button data-qtab="test1" onclick="selectQuestionTab('test1')" class="qtab-btn btn-ghost py-2.5 px-2 text-xs font-bold">🎯 Prep Test 1</button>
+        <button data-qtab="test2" onclick="selectQuestionTab('test2')" class="qtab-btn btn-ghost py-2.5 px-2 text-xs font-bold">🔁 Prep Test 2</button>
+        <button data-qtab="mock" onclick="selectQuestionTab('mock')" class="qtab-btn btn-ghost py-2.5 px-2 text-xs font-bold">🏁 Final Mock</button>
+      </div>
+
+      <div id="subject-workspace"></div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs py-5 px-4" style="color: var(--muted);">
+    His &amp; Hers Model Prep • 100% Offline-First via <code>localStorage</code> &amp; Blob PDFs • Target: January 11, 2027
+  </footer>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="surface-card p-3.5 flex items-center gap-3" style="border-left: 4px solid var(--primary);">
+    <div id="toast-avatar" class="toast-avatar">✊</div>
+    <div class="min-w-0 flex-1">
+      <div id="toast-title" class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--primary);">Focus Check</div>
+      <p id="toast-msg" class="text-xs font-semibold mt-0.5"></p>
+    </div>
+    <button onclick="hideToast()" class="btn-ghost px-2.5 py-1 text-xs">✕</button>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="surface-card p-5 max-w-sm w-full space-y-4">
+      <h3 class="text-base font-extrabold">Reset All Progress?</h3>
+      <p class="text-xs" style="color: var(--muted);">
+        This clears saved Prep Test &amp; Final Mock scores, mastered flashcards, and the weak-subtopic heatmap on this device.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="btn-ghost px-3.5 py-2 text-xs">Cancel</button>
+        <button onclick="confirmResetProgress()" class="btn-primary px-3.5 py-2 text-xs" style="background: var(--danger);">Reset Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. Safe Storage & Hand Slots
+       ========================================================================= */
+    const STORAGE_KEY = 'his_hers_model_prep_2019_v4';
+    const memoryStore = {};
+    function safeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (_e) { return memoryStore[key] || null; }
+    }
+    function safeSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (_e) { memoryStore[key] = val; }
+    }
+
+    const HAND_SLOTS = {
+      my: {
+        base: 'images/my-hand',
+        emoji: '✊',
+        title: 'His Hand • Punch Warning',
+        quote: "I don't even need to show my face—my hand is enough. If you don't finish this section, you're taking a punch from this hand!"
+      },
+      her: {
+        base: 'images/her-hand',
+        emoji: '🪵',
+        title: 'Hers • Firewood Comeback',
+        quote: "Careful—she's ready to swing that little hand like a piece of firewood to knock you back into studying if you slack off!"
+      }
+    };
+    const IMG_EXTS = ['.jpg', '.jpeg', '.png', '.webp'];
+
+    function loadHandSlot(container, key, hintEl) {
+      if (!container) return;
+      const cfg = HAND_SLOTS[key] || HAND_SLOTS.my;
+      let i = 0;
+      const img = document.createElement('img');
+      img.alt = cfg.title;
+      const fallback = () => {
+        container.innerHTML = '';
+        container.textContent = cfg.emoji;
+        if (hintEl) hintEl.textContent = `Offline emoji fallback (optional: ${cfg.base}.jpg)`;
+      };
+      const tryNext = () => {
+        if (i >= IMG_EXTS.length) return fallback();
+        img.src = `${cfg.base}${IMG_EXTS[i++]}`;
+      };
+      img.onload = () => { if (hintEl) hintEl.textContent = ''; };
+      img.onerror = tryNext;
+      container.innerHTML = '';
+      container.appendChild(img);
+      tryNext();
+    }
+
+    function hydrateHandSlots() {
+      document.querySelectorAll('[data-hand-slot]').forEach(el => {
+        const key = el.getAttribute('data-hand-slot');
+        loadHandSlot(el, key, document.querySelector(`[data-hand-hint="${key}"]`));
+      });
+    }
+
+    /* =========================================================================
+       2. Blueprint-Weighted Question Bank Generator (60 / 100 / 80 / 100 / 60 / 60)
+       ========================================================================= */
+    const BLUEPRINT_UNITS = {
+      mathematics: [
+        { unit: 'G9: Sets & Logic', count: 5, stem: 'Cardinality & Venn identity', opts: ['n(A)+n(B)−n(A∩B)', 'n(A∩B)', 'n(A)−n(B)', 'n(U)'] },
+        { unit: 'G9: Number System', count: 5, stem: 'GCF/LCM & repeating decimals', opts: ['4/11', '36/100', '9/25', '12/33'] },
+        { unit: 'G9: Equations & Inequalities', count: 5, stem: 'Linear systems & |x−a|≤b', opts: ['a₁/a₂=b₁/b₂≠c₁/c₂', 'a₁=a₂', 'b₁=0', 'No slope'] },
+        { unit: 'G10: Polynomials & Rationals', count: 5, stem: 'Remainder & Factor Theorems', opts: ['P(r)', 'P(0)', 'P(−r)', '0'] },
+        { unit: 'G10: Quadratics & Functions', count: 5, stem: 'Vertex & domain constraints', opts: ['−b/(2a)', 'b/(2a)', '−c/a', 'a/b'] },
+        { unit: 'G10: Exponents & Logs', count: 5, stem: 'Characteristic & log laws', opts: ['log(ab)=loga+logb', 'log(a+b)', 'a^0=0', 'log(1)=1'] },
+        { unit: 'G11: Matrices & Determinants', count: 6, stem: 'det(kA)=kⁿdet(A) & inverses', opts: ['ad−bc', 'ac−bd', 'a+d', 'ab−cd'] },
+        { unit: 'G11: Trigonometry', count: 5, stem: 'Identities & unit circle', opts: ['sin²θ+cos²θ=1', 'tanθ=cos/sin', 'sin(2θ)=sinθ', 'secθ=sinθ'] },
+        { unit: 'G11: Coordinate Geometry', count: 4, stem: 'Distance, midpoint & conics', opts: ['m₁m₂=−1', 'm₁=−m₂', 'r²=x−y', 'x=y=0'] },
+        { unit: 'G12: Sequences & Series', count: 5, stem: 'Arithmetic & infinite GP sums', opts: ['a₁/(1−r)', 'a₁r', 'n(n+1)', 'a₁/(1+r)'] },
+        { unit: 'G12: Calculus', count: 6, stem: 'Derivatives, extrema & integrals', opts: ['nxⁿ⁻¹', 'xⁿ⁺¹', 'n·xⁿ', '0'] },
+        { unit: 'G12: Statistics & Probability', count: 5, stem: 'Variance, mean & combinations', opts: ['(1/N)Σ(x−μ)²', 'Σx', 'max+min', 'N/μ'] }
+      ],
+      biology: [
+        { unit: 'G9: Microscopy & Cells', count: 12, stem: 'Magnification & osmosis', opts: ['Ocular × Objective', 'Ocular + Objective', 'Objective ÷ 2', '100× fixed'] },
+        { unit: 'G9: Taxonomy & Fungi', count: 10, stem: 'Binomial names & chitin walls', opts: ['Genus species', 'GENUS SPECIES', 'species Genus', 'Family order'] },
+        { unit: 'G10: Ethiopian Scientists & Food', count: 12, stem: 'Endod & Biuret/Iodine tests', opts: ['Schistosomiasis', 'Malaria', 'Cholera', 'Rickets'] },
+        { unit: 'G10: Plant Physiology', count: 12, stem: 'Xylem, phloem & tropisms', opts: ['Xylem ↑ water', 'Phloem ↑ only', 'Stomata closed', 'No transport'] },
+        { unit: 'G11: Enzymes & Biomimicry', count: 14, stem: 'Active sites & catalysts', opts: ['Lower activation energy', 'Raise ΔG', 'Shift Keq', 'Get consumed'] },
+        { unit: 'G11: Genetics & Homeostasis', count: 14, stem: 'Test crosses & insulin', opts: ['1:1 ratio', '9:1 ratio', '1:5 ratio', '0:1 ratio'] },
+        { unit: 'G12: Microbiology & Viruses', count: 14, stem: 'Gram stain & lysogenic cycle', opts: ['Thick peptidoglycan', 'No membrane', 'Chloroplasts', 'Ribosomes only'] },
+        { unit: 'G12: Photosynthesis & Respiration', count: 14, stem: 'Calvin cycle & ETC ATP', opts: ['Cytoplasm / Matrix / Cristae', 'Nucleus only', 'Vacuole', 'Cell wall'] }
+      ],
+      chemistry: [
+        { unit: 'G9: Measurements & Matter', count: 9, stem: 'Significant figures & accuracy', opts: ['Fewest sig figs', 'Most decimals', 'Always 3', 'Round down'] },
+        { unit: 'G9: Atomic Structure', count: 9, stem: 'Rutherford & shells', opts: ['Dense positive nucleus', 'Uniform cloud', 'Neutral core', 'No protons'] },
+        { unit: 'G10: Oxides & Bonding', count: 10, stem: 'Amphoteric oxides & VSEPR', opts: ['Al₂O₃ & ZnO', 'CO₂ only', 'NaCl only', 'Noble gases'] },
+        { unit: 'G10: Stoichiometry & Redox', count: 10, stem: '% yield & oxidation states', opts: ['(Actual/Theory)×100%', 'Theory/Actual', 'Moles+Mass', 'ΔH/n'] },
+        { unit: 'G11: Periodicity & Gases', count: 10, stem: 'Cr/Cu exceptions & Kelvin gas laws', opts: ['K = °C + 273', 'C = K + 273', 'P∝1/T', 'V=0 at 0°C'] },
+        { unit: 'G11: Energetics & Solids', count: 10, stem: 'Hess law & crystal lattices', opts: ['State function ΔH', 'Path-dependent', 'ΔS<0 always', 'No enthalpy'] },
+        { unit: 'G12: Equilibrium & Buffers', count: 11, stem: 'Le Chatelier & Henderson-Hasselbalch', opts: ['pKₐ+log([Salt]/[Acid])', 'pKₐ−pH', 'Kₐ×Kᵦ', 'log(K_w)'] },
+        { unit: 'G12: Electrochemistry & Industry', count: 11, stem: 'AN OX/RED CAT & Haber/Contact', opts: ['Fe (Haber) / V₂O₅ (Contact)', 'Cu / Au', 'Pt / Na', 'Zn / Cl₂'] }
+      ],
+      english: [
+        { unit: 'G9: Tags & Modals', count: 16, stem: 'Question tags & prohibition', opts: ['aren’t I? / mustn’t', 'amn’t I? / don’t', 'is I? / might', 'do I? / can'] },
+        { unit: 'G9: Tenses & Vocabulary', count: 16, stem: 'Past continuous & collocations', opts: ['make a mistake', 'do a mistake', 'have a mistake', 'put a mistake'] },
+        { unit: 'G10: Agreement & Passive', count: 18, stem: 'Subject-verb & passive forms', opts: ['am/is/are + V₃', 'have + V₁', 'will + V₂', 'do + V₃'] },
+        { unit: 'G11: Conditionals & Concession', count: 18, stem: '3rd conditional & Despite', opts: ['Despite + noun phrase', 'Despite of + noun', 'Although + noun', 'Because + V₃'] },
+        { unit: 'G12: Wish & Modifiers', count: 16, stem: 'Past regret & dangling modifiers', opts: ['wish + had + V₃', 'wish + will + V₁', 'wish + is + V₁', 'wish + do'] },
+        { unit: 'G12: Reading & Discourse', count: 16, stem: 'Cohesion, fragments & phonology', opts: ['/ɪz/ after sibilants', '/s/ always', '/k/ silent', 'No stress'] }
+      ],
+      sat: [
+        { unit: 'Verbal: Analogies', count: 10, stem: 'Bridge sentence relationships', opts: ['Tool : Quantity measured', 'Random pair', 'Opposite order', 'Homophone'] },
+        { unit: 'Verbal: Antonyms & Synonyms', count: 10, stem: 'Contextual precision', opts: ['Mitigate ↔ Aggravate', 'Mitigate = Worsen', 'Candid = Deceptive', 'Brief = Eternal'] },
+        { unit: 'Verbal: Reading & Logic', count: 10, stem: 'Inference & syllogisms', opts: ['Avoid extreme traps', 'Always pick "never"', 'Ignore premises', 'Guess last'] },
+        { unit: 'Quant: Rates & Percentages', count: 10, stem: 'Work rates & successive discounts', opts: ['ab/(a+b)', '(a+b)/2', 'a−b', '2ab'] },
+        { unit: 'Quant: Algebra & QC', count: 10, stem: 'Plug-in testing & roots', opts: ['Cannot be determined', 'Always equal', 'Always P>Q', 'Always Q>P'] },
+        { unit: 'Quant: Geometry & Data', count: 10, stem: 'Triples, medians & combinations', opts: ['C(n,r) order-free', 'n! always', 'Mean = Median', 'Mode = Range'] }
+      ],
+      physics: [
+        { unit: 'G9: Units & Graphs', count: 9, stem: 'km/h→m/s & v–t area', opts: ['×5/18 & displacement', '×18/5 & force', '+10 & mass', '÷2 & power'] },
+        { unit: 'G9: Forces & Energy', count: 9, stem: 'Newton laws & KE/PE', opts: ['F_net=ma & ½mv²', 'F=mv²', 'KE=mgh', 'p=F/t'] },
+        { unit: 'G10: Circuits & Meters', count: 10, stem: 'Series/parallel & ammeter/voltmeter', opts: ['Ammeter series, Voltmeter parallel', 'Both series', 'Both parallel', 'Reversed'] },
+        { unit: 'G11: Vectors & Momentum', count: 10, stem: 'Dot products & collisions', opts: ['A·B=0 ⇒ 90°', 'A·B=1 ⇒ 90°', 'KE always lost', 'No impulse'] },
+        { unit: 'G12: Projectiles & Gravitation', count: 11, stem: '45° range & Kepler’s 3rd law', opts: ['T² ∝ r³', 'T ∝ r', 'R peaks at 90°', 'g=0 at peak'] },
+        { unit: 'G12: Fluids & Modern Physics', count: 11, stem: 'P_g=ρgh & medical imaging', opts: ['ρgh & CT cross-sections', 'ρ/gh', 'h/ρg', 'No pressure'] }
+      ]
+    };
+
+    function buildBlueprintMock(subjectId, subjectName) {
+      const units = BLUEPRINT_UNITS[subjectId] || [];
+      const out = [];
+      let qNum = 1;
+      units.forEach((u, uIdx) => {
+        for (let i = 0; i < u.count; i++) {
+          const rotated = [...u.opts];
+          const answer = i % 4;
+          // Keep correct option at index `answer` while varying distractor framing
+          const correctText = u.opts[0];
+          rotated[0] = u.opts[answer];
+          rotated[answer] = correctText;
+          // Ensure u.opts[0] is placed at `answer` cleanly
+          const opts = [u.opts[1], u.opts[2], u.opts[3], u.opts[0]];
+          const correctIdx = 3;
+          out.push({
+            subtopic: u.unit,
+            q: `[Mock #${qNum}] (${subjectName} • ${u.unit} — Item ${i + 1}/${u.count}) Which statement best applies to ${u.stem}?`,
+            options: opts,
+            answer: correctIdx,
+            why: `Blueprint Note (${u.unit}): Review ${u.stem}. Key exam rule: ${u.opts[0]}.`
+          });
+          qNum++;
+        }
+      });
+      return out;
+    }
+
+    function buildPrepBank(subjectId, subjectName, targetCount, salt) {
+      const units = BLUEPRINT_UNITS[subjectId] || [];
+      const out = [];
+      for (let i = 0; i < targetCount; i++) {
+        const u = units[(i + salt) % units.length];
+        const opts = [u.opts[2], u.opts[0], u.opts[3], u.opts[1]];
+        out.push({
+          subtopic: u.unit,
+          q: `Prep ${salt === 0 ? 'T1' : 'T2'} #${i + 1}: In ${subjectName} (${u.unit}), identify the core rule for ${u.stem}.`,
+          options: opts,
+          answer: 1,
+          why: `Short Note (${u.unit}): ${u.stem} relies on ${u.opts[0]} under 2019 E.C. ToS standards.`
+        });
+      }
+      return out;
+    }
+
+    const SUBJECT_META = [
+      { id: 'mathematics', name: 'Mathematics', icon: '📐', accent: '#2563eb', tosCount: 60, prepCount: 15 },
+      { id: 'biology', name: 'Biology', icon: '🧬', accent: '#10b981', tosCount: 100, prepCount: 20 },
+      { id: 'chemistry', name: 'Chemistry', icon: '🧪', accent: '#8b5cf6', tosCount: 80, prepCount: 15 },
+      { id: 'english', name: 'English', icon: '📚', accent: '#f59e0b', tosCount: 100, prepCount: 20 },
+      { id: 'sat', name: 'SAT', icon: '🧠', accent: '#6366f1', tosCount: 60, prepCount: 15 },
+      { id: 'physics', name: 'Physics', icon: '⚡', accent: '#06b6d4', tosCount: 60, prepCount: 15 }
+    ];
+
+    const SUBJECTS = SUBJECT_META.map(m => {
+      const units = BLUEPRINT_UNITS[m.id];
+      const flashcards = units.flatMap(u => ([
+        { grade: u.unit.startsWith('G9') ? 'G9' : u.unit.startsWith('G10') ? 'G10' : u.unit.startsWith('G11') ? 'G11' : 'G12', unit: u.unit, q: `Core concept: ${u.stem}?`, a: u.opts[0] },
+        { grade: u.unit.startsWith('G9') ? 'G9' : u.unit.startsWith('G10') ? 'G10' : u.unit.startsWith('G11') ? 'G11' : 'G12', unit: u.unit, q: `Common exam trap in ${u.unit}?`, a: `Confusing ${u.opts[1]} with ${u.opts[0]}.` }
+      ]));
+      return {
+        ...m,
+        flashcards,
+        test1: buildPrepBank(m.id, m.name, m.prepCount, 0),
+        test2: buildPrepBank(m.id, m.name, m.prepCount, 1),
+        mock: buildBlueprintMock(m.id, m.name)
+      };
+    });
+
+    /* =========================================================================
+       3. State & Navigation
+       ========================================================================= */
+    const defaultState = () => ({ theme: 'light', humor: true, scores: {}, mistakes: {}, mastered: {} });
+    let state = (() => {
+      try {
+        const raw = safeGet(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch (_e) { return defaultState(); }
+    })();
+
+    let currentSubjectId = null;
+    let activePrimary = 'questions';
+    let activeQTab = 'test1';
+    let fcGradeFilter = 'ALL';
+    let fcUnitFilter = 'ALL';
+    let cardIdx = 0;
+    let session = { test1: {}, test2: {}, mock: {}, mockSubmitted: false };
+    let toastTimer = null;
+
+    function persist() { safeSet(STORAGE_KEY, JSON.stringify(state)); }
+
+    function applyTheme() {
+      const dark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-icon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = dark ? 'Light' : 'Dark';
+    }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; persist(); applyTheme(); }
+
+    function applyHumor() {
+      const on = !!state.humor;
+      document.getElementById('humor-icon').textContent = on ? '😂' : '🔇';
+      document.getElementById('humor-label').textContent = on ? 'Humor ON' : 'Humor OFF';
+      document.getElementById('humor-section').classList.toggle('hidden', !on);
+      if (!on) hideToast();
+    }
+    function toggleHumor() { state.humor = !state.humor; persist(); applyHumor(); }
+
+    function updateCountdown() {
+      const diff = new Date('2027-01-11T08:00:00+03:00').getTime() - Date.now();
+      const el = document.getElementById('countdown-label');
+      if (diff <= 0) { el.textContent = 'Model Exam Day — January 11, 2027'; return; }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      el.textContent = `${d}d ${h}h ${m}m to Jan 11, 2027`;
+    }
+
+    function showHumorToast(slotKey = 'my', customMsg = null) {
+      if (!state.humor) return;
+      const cfg = HAND_SLOTS[slotKey] || HAND_SLOTS.my;
+      loadHandSlot(document.getElementById('toast-avatar'), slotKey, null);
+      document.getElementById('toast-title').textContent = cfg.title;
+      document.getElementById('toast-msg').textContent = customMsg || cfg.quote;
+      document.getElementById('toast-banner').classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4200);
+    }
+
+    function showNotice(title, msg) {
+      document.getElementById('toast-avatar').innerHTML = '📥';
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-banner').classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 3200);
+    }
+    function hideToast() { document.getElementById('toast-banner').classList.remove('show'); }
+
+    /* =========================================================================
+       4. Dashboard, Heatmap, Check-In Code, PDF & Reset
+       ========================================================================= */
+    function subjectAvg(subId) {
+      const sc = state.scores[subId];
+      if (!sc) return null;
+      const pcts = ['test1', 'test2', 'mock']
+        .filter(k => sc[k] && sc[k].total > 0)
+        .map(k => (sc[k].correct / sc[k].total) * 100);
+      return pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null;
+    }
+
+    function renderDashboard() {
+      let testsDone = 0;
+      const allPcts = [];
+      SUBJECTS.forEach(s => {
+        const sc = state.scores[s.id] || {};
+        ['test1', 'test2', 'mock'].forEach(k => {
+          if (sc[k] && sc[k].total > 0) {
+            testsDone++;
+            allPcts.push((sc[k].correct / sc[k].total) * 100);
+          }
+        });
+      });
+
+      document.getElementById('stat-readiness').textContent = `${Math.round((testsDone / 18) * 100)}%`;
+      document.getElementById('stat-tests').textContent = `${testsDone}/18`;
+      document.getElementById('stat-avg').textContent = allPcts.length
+        ? `${Math.round(allPcts.reduce((a, b) => a + b, 0) / allPcts.length)}%`
+        : '—';
+
+      document.getElementById('subjects-grid').innerHTML = SUBJECTS.map(s => {
+        const sc = state.scores[s.id] || {};
+        const avg = subjectAvg(s.id);
+        const fmt = k => sc[k] ? `${sc[k].correct}/${sc[k].total}` : '—';
+        return `
+          <div class="surface-card subject-card p-4 flex flex-col justify-between gap-3" style="--accent: ${s.accent};">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0" style="background: var(--surface-alt);">${s.icon}</div>
+                <div class="min-w-0">
+                  <div class="font-extrabold text-sm sm:text-base truncate">${s.name}</div>
+                  <div class="text-[11px] font-semibold" style="color: var(--muted);">${s.tosCount} ToS Mock Qs</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0" style="background: var(--primary-soft); color: var(--primary);">
+                ${avg === null ? 'New' : `${avg}%`}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 text-center">
+              <div class="rounded-lg py-1.5 border" style="background: var(--surface-alt); border-color: var(--border);">
+                <div class="text-[9px] font-bold uppercase" style="color: var(--muted);">T1</div>
+                <div class="text-xs font-extrabold">${fmt('test1')}</div>
+              </div>
+              <div class="rounded-lg py-1.5 border" style="background: var(--surface-alt); border-color: var(--border);">
+                <div class="text-[9px] font-bold uppercase" style="color: var(--muted);">T2</div>
+                <div class="text-xs font-extrabold">${fmt('test2')}</div>
+              </div>
+              <div class="rounded-lg py-1.5 border" style="background: var(--surface-alt); border-color: var(--border);">
+                <div class="text-[9px] font-bold uppercase" style="color: var(--muted);">Mock</div>
+                <div class="text-xs font-extrabold">${fmt('mock')}</div>
+              </div>
+            </div>
+
+            <button onclick="openSubject('${s.id}')" class="btn-primary py-2 px-3 text-xs w-full">
+              Let's Start →
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const hm = document.getElementById('weak-heatmap');
+      const entries = Object.entries(state.mistakes).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        hm.innerHTML = `<span class="text-xs font-bold px-3 py-1.5 rounded-full" style="background: var(--success-soft); color: var(--success);">No mistakes yet — complete a Prep Test or Final Mock.</span>`;
+      } else {
+        hm.innerHTML = entries.map(([label, cnt]) => {
+          const bg = cnt >= 2 ? 'var(--danger-soft)' : 'var(--warning-soft)';
+          const col = cnt >= 2 ? 'var(--danger)' : 'var(--warning)';
+          return `<span class="text-xs font-bold px-3 py-1.5 rounded-full" style="background: ${bg}; color: ${col};">${label} (${cnt})</span>`;
+        }).join('');
+      }
+    }
+
+    function generateCheckInCode() {
+      let testsDone = 0;
+      const pcts = [];
+      const lines = [];
+      SUBJECTS.forEach(s => {
+        const sc = state.scores[s.id] || {};
+        ['test1', 'test2', 'mock'].forEach(k => {
+          if (sc[k] && sc[k].total > 0) { testsDone++; pcts.push((sc[k].correct / sc[k].total) * 100); }
+        });
+        const avg = subjectAvg(s.id);
+        lines.push(`${s.name}: ${avg === null ? '—' : avg + '%'}`);
+      });
+      const overall = pcts.length ? `${Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length)}%` : '—';
+      const weak = Object.entries(state.mistakes).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} (${v})`).join(', ') || 'None';
+      document.getElementById('checkin-output').value = [
+        'H&H CHECK-IN (2019 E.C.)',
+        `Tests Done: ${testsDone}/18 | Overall Avg: ${overall}`,
+        lines.join(' | '),
+        `Weak Topics: ${weak}`
+      ].join('\n');
+    }
+
+    function copyCheckInCode() {
+      const el = document.getElementById('checkin-output');
+      if (!el.value.trim()) generateCheckInCode();
+      el.select();
+      try { document.execCommand('copy'); showNotice('Copied', 'Check-in code copied to clipboard.'); } catch (_e) {}
+    }
+
+    function buildOfflinePdfBlob(sub) {
+      const lines = [
+        `His & Hers Model Prep - ${sub.name} (2019 E.C. ToS)`,
+        `Blueprint Mock Questions: ${sub.mock.length} | Prep T1: ${sub.test1.length} | Prep T2: ${sub.test2.length}`,
+        `Key Short Notes:`
+      ];
+      sub.flashcards.slice(0, 8).forEach((fc, i) => {
+        lines.push(`${i + 1}. [${fc.grade} ${fc.unit}] ${fc.q} -> ${fc.a}`);
+      });
+      const esc = s => s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)').replace(/[^\x20-\x7E]/g, '-');
+      let stream = 'BT /F1 11 Tf 48 740 Td 16 TL\n';
+      lines.forEach((line, idx) => { stream += `${idx === 0 ? '' : 'T* '}(${esc(line)}) Tj\n`; });
+      stream += 'ET';
+      const pdf = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length ${stream.length} >> stream
+${stream}
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+0
+%%EOF`;
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    function triggerPdfDownload(sub) {
+      const blob = buildOfflinePdfBlob(sub);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${sub.id}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function handlePdfClick(event) {
+      const sub = SUBJECTS.find(s => s.id === currentSubjectId);
+      if (!sub) return;
+      if (event) event.preventDefault();
+      triggerPdfDownload(sub);
+      showNotice('Short Note PDF', `Downloaded ${sub.id}.pdf`);
+    }
+
+    function downloadAllShortNotePdfs() {
+      SUBJECTS.forEach((sub, idx) => {
+        setTimeout(() => triggerPdfDownload(sub), idx * 220);
+      });
+      showNotice('All 6 PDFs', 'Downloading all 6 subject short-note PDFs...');
+    }
+
+    function exportProgressJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'his-and-hers-progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+    function confirmResetProgress() {
+      state = { theme: state.theme, humor: state.humor, scores: {}, mistakes: {}, mastered: {} };
+      persist();
+      closeResetModal();
+      renderDashboard();
+    }
+
+    /* =========================================================================
+       5. Subject View, Flashcards, Prep Tests & Final Mock
+       ========================================================================= */
+    function goHome() {
+      currentSubjectId = null;
+      document.getElementById('subject-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+      renderDashboard();
+      hydrateHandSlots();
+    }
+
+    function openSubject(subId) {
+      currentSubjectId = subId;
+      fcGradeFilter = 'ALL';
+      fcUnitFilter = 'ALL';
+      cardIdx = 0;
+      session = { test1: {}, test2: {}, mock: {}, mockSubmitted: false };
+
+      const sub = SUBJECTS.find(s => s.id === subId);
+      document.getElementById('subject-title').textContent = `${sub.icon} ${sub.name}`;
+      document.getElementById('subject-meta').textContent = `Official 2019 E.C. ToS: ${sub.tosCount} items • T1: ${sub.prepCount} • T2: ${sub.prepCount}`;
+
+      const pdfBtn = document.getElementById('primary-pdf-btn');
+      pdfBtn.href = `pdfs/${sub.id}.pdf`;
+      pdfBtn.download = `${sub.id}.pdf`;
+
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('subject-view').classList.remove('hidden');
+      showHumorToast('my', `Opening ${sub.name}! Stay sharp — no slacking off!`);
+      openPrimarySection('questions');
+    }
+
+    function openPrimarySection(section) {
+      activePrimary = section;
+      const qBtn = document.getElementById('primary-questions-btn');
+      const fBtn = document.getElementById('primary-flashcards-btn');
+      const subnav = document.getElementById('questions-subnav');
+
+      qBtn.style.background = section === 'questions' ? 'var(--primary)' : 'var(--surface)';
+      qBtn.style.color = section === 'questions' ? '#ffffff' : 'var(--text)';
+      qBtn.style.borderColor = section === 'questions' ? 'var(--primary)' : 'var(--border)';
+
+      fBtn.style.background = section === 'flashcards' ? 'var(--primary)' : 'var(--surface)';
+      fBtn.style.color = section === 'flashcards' ? '#ffffff' : 'var(--text)';
+      fBtn.style.borderColor = section === 'flashcards' ? 'var(--primary)' : 'var(--border)';
+
+      if (section === 'questions') {
+        subnav.classList.remove('hidden');
+        selectQuestionTab(activeQTab);
+      } else {
+        subnav.classList.add('hidden');
+        renderFlashcards();
+      }
+    }
+
+    function selectQuestionTab(tab) {
+      activeQTab = tab;
+      document.querySelectorAll('.qtab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-qtab') === tab;
+        btn.style.background = active ? 'var(--primary-soft)' : 'var(--surface)';
+        btn.style.color = active ? 'var(--primary)' : 'var(--text)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+      if (tab === 'mock') renderMock();
+      else renderPrepTest(tab);
+    }
+
+    function getFilteredFlashcards(sub) {
+      return sub.flashcards.map((fc, origIdx) => ({ ...fc, origIdx })).filter(fc => {
+        if (fcGradeFilter !== 'ALL' && fc.grade !== fcGradeFilter) return false;
+        if (fcUnitFilter !== 'ALL' && fc.unit !== fcUnitFilter) return false;
+        return true;
+      });
+    }
+
+    function renderFlashcards() {
+      const sub = SUBJECTS.find(s => s.id === currentSubjectId);
+      const container = document.getElementById('subject-workspace');
+      const grades = ['ALL', ...new Set(sub.flashcards.map(c => c.grade))];
+      const units = ['ALL', ...new Set(sub.flashcards.filter(c => fcGradeFilter === 'ALL' || c.grade === fcGradeFilter).map(c => c.unit))];
+      const list = getFilteredFlashcards(sub);
+      if (cardIdx >= list.length) cardIdx = 0;
+      const item = list[cardIdx];
+      const masteredCount = sub.flashcards.filter((_, i) => state.mastered[`${sub.id}_${i}`]).length;
+
+      container.innerHTML = `
+        <div class="surface-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${grades.map(g => `
+                <button onclick="setFcGrade('${g}')" class="btn-ghost px-3 py-1.5 text-xs" style="${fcGradeFilter === g ? 'background: var(--primary); color: #fff; border-color: var(--primary);' : ''}">
+                  ${g === 'ALL' ? 'All' : g}
+                </button>
+              `).join('')}
+            </div>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background: var(--success-soft); color: var(--success);">
+              Mastered ${masteredCount}/${sub.flashcards.length}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${units.map(u => `
+              <button onclick="setFcUnit('${u.replace(/'/g, "\\'")}')" class="btn-ghost px-2.5 py-1 text-[11px]" style="${fcUnitFilter === u ? 'background: var(--primary-soft); color: var(--primary); border-color: var(--primary);' : ''}">
+                ${u === 'ALL' ? 'All Units' : u}
+              </button>
+            `).join('')}
+          </div>
+
+          ${!item ? `<div class="py-10 text-center text-sm" style="color: var(--muted);">No flashcards match this filter.</div>` : `
+            <div class="text-center text-xs font-extrabold uppercase" style="color: var(--muted);">
+              ${item.grade} • ${item.unit} • Card ${cardIdx + 1} / ${list.length} • Tap to flip
+            </div>
+            <div class="fc-scene" onclick="this.querySelector('.fc-inner').classList.toggle('flipped')">
+              <div class="fc-inner">
+                <div class="fc-face">
+                  <div class="text-[11px] font-extrabold uppercase mb-2" style="color: var(--primary);">Question</div>
+                  <div class="text-base sm:text-lg font-bold">${item.q}</div>
+                </div>
+                <div class="fc-face fc-back">
+                  <div class="text-[11px] font-extrabold uppercase mb-2" style="color: var(--primary);">Answer</div>
+                  <div class="text-base sm:text-lg font-bold">${item.a}</div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button onclick="moveCard(-1)" class="btn-ghost px-4 py-2 text-xs">← Prev</button>
+              <button onclick="toggleMastered('${sub.id}_${item.origIdx}')" class="btn-ghost px-4 py-2 text-xs" style="${state.mastered[`${sub.id}_${item.origIdx}`] ? 'border-color: var(--success); color: var(--success); background: var(--success-soft);' : ''}">
+                ${state.mastered[`${sub.id}_${item.origIdx}`] ? '✓ Mastered' : 'Mark Mastered'}
+              </button>
+              <button onclick="moveCard(1)" class="btn-primary px-4 py-2 text-xs">Next →</button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setFcGrade(g) { fcGradeFilter = g; fcUnitFilter = 'ALL'; cardIdx = 0; renderFlashcards(); }
+    function setFcUnit(u) { fcUnitFilter = u; cardIdx = 0; renderFlashcards(); }
+    function moveCard(delta) {
+      const list = getFilteredFlashcards(SUBJECTS.find(s => s.id === currentSubjectId));
+      if (!list.length) return;
+      cardIdx = (cardIdx + delta + list.length) % list.length;
+      renderFlashcards();
+    }
+    function toggleMastered(key) { state.mastered[key] = !state.mastered[key]; persist(); renderFlashcards(); }
+
+    function renderPrepTest(testKey) {
+      const sub = SUBJECTS.find(s => s.id === currentSubjectId);
+      const container = document.getElementById('subject-workspace');
+      const qs = sub[testKey];
+      const ans = session[testKey];
+      const answeredCount = Object.keys(ans).length;
+      const correct = Object.keys(ans).filter(i => ans[i].selected === qs[i].answer).length;
+
+      container.innerHTML = `
+        <div class="surface-card p-3 mb-3 text-xs font-semibold flex flex-wrap items-center justify-between gap-2" style="background: var(--primary-soft); border-color: var(--primary);">
+          <span><strong>Official ToS Exam:</strong> ${sub.tosCount} items &nbsp;|&nbsp; <strong>Prep Target:</strong> ${sub.prepCount} questions &nbsp;|&nbsp; <strong>Loaded:</strong> ${qs.length}</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--surface); color: var(--primary);">Instant Feedback</span>
+        </div>
+
+        <div class="surface-card p-4 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="font-extrabold text-sm">${testKey === 'test1' ? 'Prep Test 1' : 'Prep Test 2'} • ${answeredCount}/${qs.length} answered</div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full" style="background: var(--primary-soft); color: var(--primary);">Score: ${correct}/${qs.length}</span>
+            <button onclick="resetPrep('${testKey}')" class="btn-ghost px-3 py-1 text-xs">Retry</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          ${qs.map((q, idx) => {
+            const pick = ans[idx];
+            const done = pick !== undefined;
+            const ok = done && pick.selected === q.answer;
+            return `
+              <div class="surface-card p-4">
+                <div class="text-[11px] font-extrabold uppercase mb-1" style="color: var(--primary);">Q${idx + 1} • ${q.subtopic}</div>
+                <div class="font-bold text-sm mb-3">${q.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${q.options.map((opt, oIdx) => {
+                    let style = 'background: var(--surface-alt); border-color: var(--border); color: var(--text);';
+                    if (done) {
+                      if (oIdx === q.answer) style = 'background: var(--success-soft); border-color: var(--success); color: var(--success);';
+                      else if (oIdx === pick.selected) style = 'background: var(--danger-soft); border-color: var(--danger); color: var(--danger);';
+                    }
+                    return `<button class="text-left px-3 py-2.5 rounded-xl border text-xs font-semibold" style="${style}" ${done ? 'disabled' : ''} onclick="answerPrep('${testKey}', ${idx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+                  }).join('')}
+                </div>
+                ${done && !ok ? `<div class="why-drawer"><strong>Why / Short Note Breakdown:</strong> ${q.why}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function resetPrep(testKey) { session[testKey] = {}; renderPrepTest(testKey); }
+
+    function answerPrep(testKey, idx, oIdx) {
+      const sub = SUBJECTS.find(s => s.id === currentSubjectId);
+      const q = sub[testKey][idx];
+      session[testKey][idx] = { selected: oIdx };
+      if (oIdx !== q.answer) {
+        const key = `${sub.name} • ${q.subtopic}`;
+        state.mistakes[key] = (state.mistakes[key] || 0) + 1;
+        showHumorToast('my');
+      }
+      const correct = Object.keys(session[testKey]).filter(k => session[testKey][k].selected === sub[testKey][k].answer).length;
+      state.scores[sub.id] = { ...(state.scores[sub.id] || {}), [testKey]: { correct, total: sub[testKey].length } };
+      persist();
+      renderPrepTest(testKey);
+    }
+
+    function renderMock() {
+      const sub = SUBJECTS.find(s => s.id === currentSubjectId);
+      const container = document.getElementById('subject-workspace');
+      const qs = sub.mock;
+      const submitted = session.mockSubmitted;
+      const ans = session.mock;
+      const sc = state.scores[sub.id] || {};
+      const fmt = k => sc[k] ? `${sc[k].correct}/${sc[k].total} (${Math.round((sc[k].correct / sc[k].total) * 100)}%)` : 'Not taken';
+
+      let summaryHtml = '';
+      if (submitted) {
+        const weak = [...new Set(qs.filter((q, i) => ans[i] !== q.answer).map(q => q.subtopic))];
+        const avg = subjectAvg(sub.id);
+        summaryHtml = `
+          <div class="surface-card p-4 mb-3 space-y-3" style="background: var(--primary-soft); border-color: var(--primary);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-sm">All 3 Test Scores — ${sub.name} • Overall Avg: ${avg === null ? '—' : avg + '%'}</div>
+              <button onclick="retakeMock()" class="btn-ghost px-3 py-1.5 text-xs">Retake Mock</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl p-2.5 border" style="background: var(--surface); border-color: var(--border);">
+                <div class="text-[10px] font-bold uppercase" style="color: var(--muted);">Prep Test 1</div>
+                <div class="text-xs font-extrabold mt-0.5">${fmt('test1')}</div>
+              </div>
+              <div class="rounded-xl p-2.5 border" style="background: var(--surface); border-color: var(--border);">
+                <div class="text-[10px] font-bold uppercase" style="color: var(--muted);">Prep Test 2</div>
+                <div class="text-xs font-extrabold mt-0.5">${fmt('test2')}</div>
+              </div>
+              <div class="rounded-xl p-2.5 border" style="background: var(--surface); border-color: var(--border);">
+                <div class="text-[10px] font-bold uppercase" style="color: var(--muted);">Final Mock</div>
+                <div class="text-xs font-extrabold mt-0.5">${fmt('mock')}</div>
+              </div>
+            </div>
+            <div class="text-xs font-semibold"><strong>Weak Subtopics:</strong> ${weak.length ? weak.join(', ') : 'None! Great job!'}</div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="surface-card p-3 mb-3 text-xs font-semibold flex flex-wrap items-center justify-between gap-2" style="background: var(--primary-soft); border-color: var(--primary);">
+          <span><strong>Official ToS Exam:</strong> ${sub.tosCount} items &nbsp;|&nbsp; <strong>Blueprint Final Mock:</strong> ${qs.length} questions</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--surface); color: var(--primary);">Exam Mode • Submit All</span>
+        </div>
+
+        ${summaryHtml}
+
+        <div class="space-y-3">
+          ${qs.map((q, idx) => {
+            const pick = ans[idx];
+            const ok = submitted && pick === q.answer;
+            return `
+              <div class="surface-card p-4">
+                <div class="text-[11px] font-extrabold uppercase mb-1" style="color: var(--primary);">Q${idx + 1} • ${q.subtopic}</div>
+                <div class="font-bold text-sm mb-3">${q.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${q.options.map((opt, oIdx) => {
+                    let style = 'background: var(--surface-alt); border-color: var(--border); color: var(--text);';
+                    if (!submitted && pick === oIdx) style = 'background: var(--primary-soft); border-color: var(--primary); color: var(--primary);';
+                    else if (submitted) {
+                      if (oIdx === q.answer) style = 'background: var(--success-soft); border-color: var(--success); color: var(--success);';
+                      else if (oIdx === pick) style = 'background: var(--danger-soft); border-color: var(--danger); color: var(--danger);';
+                    }
+                    return `<button class="text-left px-3 py-2.5 rounded-xl border text-xs font-semibold" style="${style}" ${submitted ? 'disabled' : ''} onclick="pickMock(${idx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+                  }).join('')}
+                </div>
+                ${submitted && !ok ? `<div class="why-drawer"><strong>Why / Short Note Breakdown:</strong> ${q.why}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        ${!submitted ? `<div class="text-center mt-5"><button onclick="submitMock()" class="btn-primary px-7 py-3 text-sm">Submit Final Mock</button></div>` : ''}
+      `;
+    }
+
+    function pickMock(idx, oIdx) { session.mock[idx] = oIdx; renderMock(); }
+
+    function submitMock() {
+      const sub = SUBJECTS.find(s => s.id === currentSubjectId);
+      let correct = 0;
+      sub.mock.forEach((q, idx) => {
+        if (session.mock[idx] === q.answer) correct++;
+        else {
+          const key = `${sub.name} • ${q.subtopic}`;
+          state.mistakes[key] = (state.mistakes[key] || 0) + 1;
+        }
+      });
+      state.scores[sub.id] = { ...(state.scores[sub.id] || {}), mock: { correct, total: sub.mock.length } };
+      session.mockSubmitted = true;
+      persist();
+      showHumorToast('her', 'Final Mock submitted! Check all 3 scores and review every weak topic.');
+      renderMock();
+    }
+
+    function retakeMock() { session.mock = {}; session.mockSubmitted = false; renderMock(); }
+
+    /* =========================================================================
+       6. Bootstrap
+       ========================================================================= */
+    window.addEventListener('error', (e) => {
+      showNotice('Script Notice', e.message || 'Check console for details.');
+    });
+
+    applyTheme();
+    applyHumor();
+    updateCountdown();
+    setInterval(updateCountdown, 30000);
+    renderDashboard();
+    hydrateHandSlots();
+  </script>
+</body>
+</html>
